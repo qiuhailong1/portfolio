@@ -1,0 +1,38 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: notification-service
+  cloud:
+    function:
+      definition: repairCreated;visitorCreated;announcementCreated
+    stream:
+      bindings:
+        repairCreated-in-0:
+          destination: repair-created-topic
+          group: notification-group
+        visitorCreated-in-0:
+          destination: visitor-created-topic
+          group: notification-group
+        announcementCreated-in-0:
+          destination: announcement-created-topic
+          group: notification-group
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  global-config:
+    db-config:
+      id-type: auto
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true

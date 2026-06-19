@@ -1,0 +1,55 @@
+﻿server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+        - id: resident-service
+          uri: lb://resident-service
+          predicates:
+            - Path=/api/resident/**
+        - id: repair-service
+          uri: lb://repair-service
+          predicates:
+            - Path=/api/repair/**
+        - id: visitor-service
+          uri: lb://visitor-service
+          predicates:
+            - Path=/api/visitor/**
+        - id: announcement-service
+          uri: lb://announcement-service
+          predicates:
+            - Path=/api/announcement/**
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notification/**
+        - id: ai-service
+          uri: lb://ai-service
+          predicates:
+            - Path=/api/ai/**
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "*"
+            allowed-methods: "*"
+            allowed-headers: "*"
+            allow-credentials: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true

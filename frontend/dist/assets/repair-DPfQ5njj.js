@@ -1,0 +1,1 @@
+import{a as s}from"./client-BDgfdHbz.js";const r=async a=>(await s.post("/api/repair/submit",a)).data,p=async a=>(await s.get(`/api/repair/user/${a}`)).data,n=async()=>(await s.get("/api/repair/all")).data,o=async a=>(await s.post(`/api/repair/accept/${a}`)).data,i=async a=>(await s.post(`/api/repair/complete/${a}`)).data;export{n as a,o as b,i as c,p as g,r as s};

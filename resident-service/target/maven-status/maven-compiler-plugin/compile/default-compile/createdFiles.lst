@@ -1,0 +1,6 @@
+com\community\resident\exception\GlobalExceptionHandler.class
+com\community\resident\controller\HouseController.class
+com\community\resident\ResidentApplication.class
+com\community\resident\service\impl\HouseServiceImpl.class
+com\community\resident\service\HouseService.class
+com\community\resident\mapper\HouseMapper.class

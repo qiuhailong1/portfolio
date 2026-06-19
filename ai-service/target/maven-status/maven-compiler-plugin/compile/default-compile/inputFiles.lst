@@ -1,0 +1,17 @@
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\AiApplication.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\config\AiConfig.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\config\SentinelBlockHandler.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\controller\AiController.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\dto\AiChatRequest.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\dto\AiChatResponse.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\dto\BusinessAnalysisRequest.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\dto\KnowledgeSearchRequest.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\entity\AiConversation.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\entity\KnowledgeBase.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\exception\GlobalExceptionHandler.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\feign\AnnouncementFeignClient.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\feign\RepairFeignClient.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\mapper\AiConversationMapper.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\mapper\KnowledgeBaseMapper.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\service\AiService.java
+C:\Users\27398\Desktop\社区生活服务平台\ai-service\src\main\java\com\community\ai\service\impl\AiServiceImpl.java

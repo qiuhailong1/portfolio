@@ -1,0 +1,6 @@
+com\community\visitor\VisitorApplication.class
+com\community\visitor\service\impl\VisitorServiceImpl.class
+com\community\visitor\service\VisitorService.class
+com\community\visitor\controller\VisitorController.class
+com\community\visitor\mapper\VisitorMapper.class
+com\community\visitor\exception\GlobalExceptionHandler.class

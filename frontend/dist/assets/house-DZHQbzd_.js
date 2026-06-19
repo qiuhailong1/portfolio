@@ -1,0 +1,1 @@
+import{a as e}from"./client-BDgfdHbz.js";const a=async s=>(await e.get(`/api/resident/house/list?userId=${s}`)).data,o=async s=>(await e.post("/api/resident/house/bind",s)).data,r=async s=>(await e.delete(`/api/resident/house/unbind/${s}`)).data;export{o as b,a as g,r as u};

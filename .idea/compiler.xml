@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="announcement-service" />
+        <module name="auth-service" />
+        <module name="repair-service" />
+        <module name="common" />
+        <module name="resident-service" />
+        <module name="visitor-service" />
+        <module name="eureka-server" />
+        <module name="gateway" />
+        <module name="notification-service" />
+        <module name="ai-service" />
+      </profile>
+    </annotationProcessing>
+  </component>
+</project>

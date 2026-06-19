@@ -1,0 +1,1 @@
+import{a as t}from"./client-BDgfdHbz.js";const r=async s=>(await t.get(`/api/visitor/resident/${s}`)).data,i=async s=>(await t.post("/api/visitor/apply",s)).data,n=async()=>(await t.get("/api/visitor/pending")).data,o=async s=>(await t.put(`/api/visitor/approve/${s}`)).data,p=async s=>(await t.put(`/api/visitor/reject/${s}`)).data;export{i as a,n as b,o as c,r as g,p as r};

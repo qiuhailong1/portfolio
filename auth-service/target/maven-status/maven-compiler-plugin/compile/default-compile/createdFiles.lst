@@ -1,0 +1,6 @@
+com\community\auth\exception\GlobalExceptionHandler.class
+com\community\auth\service\impl\AuthServiceImpl.class
+com\community\auth\AuthApplication.class
+com\community\auth\service\AuthService.class
+com\community\auth\controller\AuthController.class
+com\community\auth\mapper\UserMapper.class
