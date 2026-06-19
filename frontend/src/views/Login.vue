@@ -53,7 +53,9 @@
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
-import { login } from '../api/auth'
+// 保留真实 login API 的导入，但暂时不用（注释掉下方调用）
+// 如果将来要恢复真实登录，取消注释下面的 import 和 handleLogin 中的真实请求代码即可
+// import { login } from '../api/auth'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -75,25 +77,21 @@ const rules = {
 const loading = ref(false)
 const error = ref('')
 
+// 这个函数保留，将来恢复真实登录时仍需使用
 const extractError = (err, response) => {
-  // 200响应但业务失败（code !== 200）
   if (response && response.code !== 200 && response.message) {
     return response.message
   }
-  // 服务器返回了结构化错误（如Result.fail或Spring默认错误）
   if (err?.response?.data) {
     const data = err.response.data
     return data.message || data.error || '登录失败'
   }
-  // 网络连接失败
   if (err?.code === 'ERR_NETWORK' || err?.code === 'ECONNREFUSED' || !err?.response) {
     return '无法连接到服务器，请确认后端服务已启动（端口8080）'
   }
-  // 请求超时
   if (err?.code === 'ECONNABORTED') {
     return '请求超时，请稍后重试'
   }
-  // HTTP状态码错误
   if (err?.response?.status === 401) {
     return '用户名或密码错误'
   }
@@ -108,21 +106,61 @@ const extractError = (err, response) => {
 
 const formRef = ref(null)
 
+// ==================== 修改后的登录函数（Mock 演示） ====================
 const handleLogin = async () => {
-  // 先验证表单
+  // 1. 表单校验（保留原逻辑）
   if (!formRef.value) return
   try {
     await formRef.value.validate()
   } catch {
-    return // 验证失败，不提交
+    return // 校验失败不提交
   }
 
   loading.value = true
   error.value = ''
 
+  // 2. 模拟异步请求（代替真实 API 调用）
+  setTimeout(() => {
+    // 构造模拟用户数据（你可以根据需求调整 role）
+    const mockUser = {
+      token: 'mock-token-' + Date.now(),
+      userId: 1,
+      username: form.username || 'demo',
+      realName: '演示用户',
+      role: 'RESIDENT'   // 或 'PROPERTY'，根据你想演示的端修改
+    }
+
+    // 存入 store
+    authStore.setAuth(mockUser.token, {
+      id: mockUser.userId,
+      username: mockUser.username,
+      realName: mockUser.realName,
+      role: mockUser.role
+    })
+
+    // 根据角色跳转
+    if (mockUser.role === 'RESIDENT') {
+      router.push('/resident')
+    } else {
+      router.push('/property')
+    }
+
+    loading.value = false
+  }, 600) // 模拟网络延迟
+}
+
+/* ---------- 以下是原有的真实登录逻辑，已注释，保留以备恢复 ----------
+const handleLogin = async () => {
+  if (!formRef.value) return
+  try {
+    await formRef.value.validate()
+  } catch {
+    return
+  }
+  loading.value = true
+  error.value = ''
   try {
     const response = await login(form)
-
     if (response.code === 200 && response.data) {
       authStore.setAuth(response.data.token, {
         id: response.data.userId,
@@ -130,7 +168,6 @@ const handleLogin = async () => {
         realName: response.data.realName,
         role: response.data.role
       })
-
       router.push(response.data.role === 'RESIDENT' ? '/resident' : '/property')
     } else {
       error.value = response.message || '登录失败'
@@ -141,6 +178,7 @@ const handleLogin = async () => {
     loading.value = false
   }
 }
+*/
 </script>
 
 <style scoped>
